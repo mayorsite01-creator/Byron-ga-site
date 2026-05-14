@@ -1,1 +1,1162 @@
-BROOOO
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayor Michael Chidester | Official Digital Office | Byron, Georgia</title>
+
+  <!-- Playfair Display: editorial serif — Tyrone template family -->
+  <!-- Outfit: precise, clean body font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ═══════════════════════════════════════════════
+       DESIGN TOKENS — Byron Civic · Hunter Green & Tan
+    ═══════════════════════════════════════════════ */
+    :root {
+      /* ── PALETTE ── */
+      --hunter:       #355E3B;   /* Hunter Green — primary */
+      --hunter-deep:  #224028;   /* Deep hunter — darks / hero bg */
+      --hunter-dark:  #162a1a;   /* Darkest — near-black with green tone */
+      --hunter-mid:   #4a7a52;   /* Mid green for hover */
+      --hunter-pale:  #eaf2eb;   /* Very pale green tint */
+      --hunter-wash:  #f4f8f4;   /* Barely-there wash */
+      --tan:          #C8A97E;   /* Tan — secondary accent */
+      --tan-deep:     #a8895e;   /* Deeper tan for hover */
+      --tan-light:    #dfc49a;   /* Lighter tan for subtle elements */
+      --tan-pale:     #faf5ec;   /* Pale tan — warm off-white sections */
+      --tan-wash:     #fdf9f4;   /* Warmest background tint */
+      --slate:        #546450;   /* Green-tinted muted text */
+      --slate-dark:   #2a3828;   /* Dark headings */
+      --slate-light:  #8a9a88;   /* Light label text */
+      --slate-rule:   #d8e0d4;   /* Thin rule / border */
+      --white:        #ffffff;
+      --off-white:    #f8faf7;   /* Warm green-tinted off-white */
+      --ink:          #161e14;   /* Near-black, green-toned */
+
+      /* ── TYPOGRAPHY ── */
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Outfit', system-ui, sans-serif;
+
+      /* ── SPACING ── */
+      --section-pad: 7rem;
+
+      /* ── MOTION ── */
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ── RESET & BASE ───────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--slate);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    ::selection { background: var(--hunter); color: var(--white); }
+    .f-display { font-family: var(--font-display); }
+
+
+    /* ═══════════════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════════════ */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.5rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.5s var(--ease-out), padding 0.4s var(--ease-out), border-bottom-color 0.5s ease;
+      border-bottom: 1px solid transparent;
+      background: transparent;
+    }
+    #navbar.scrolled {
+      background: rgba(255,255,255,0.97);
+      border-bottom-color: var(--slate-rule);
+      padding-top: 1rem; padding-bottom: 1rem;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-logo-name {
+      font-family: var(--font-display); font-weight: 500; font-size: 1.05rem;
+      color: var(--white); letter-spacing: 0.01em;
+      transition: color 0.4s ease; line-height: 1.2;
+    }
+    .nav-logo-sub {
+      font-family: var(--font-body); font-weight: 300; font-size: 0.58rem;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: rgba(200,169,126,0.65); margin-top: 2px; transition: color 0.4s ease;
+    }
+    #navbar.scrolled .nav-logo-name { color: var(--ink); }
+    #navbar.scrolled .nav-logo-sub  { color: var(--slate-light); }
+
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+    .nav-link {
+      font-family: var(--font-body); font-weight: 300; font-size: 0.72rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.68); text-decoration: none;
+      transition: color 0.2s ease; position: relative;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 0; height: 1px; background: var(--tan);
+      transition: width 0.3s var(--ease-out);
+    }
+    .nav-link:hover { color: #fff; }
+    .nav-link:hover::after { width: 100%; }
+    #navbar.scrolled .nav-link { color: var(--slate-light); }
+    #navbar.scrolled .nav-link:hover { color: var(--slate-dark); }
+    #navbar.scrolled .nav-link::after { background: var(--hunter); }
+
+    .btn-nav-support {
+      font-family: var(--font-body); font-weight: 500; font-size: 0.68rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink); background: var(--tan); border: none;
+      padding: 0.6rem 1.3rem; text-decoration: none;
+      transition: background 0.22s ease, transform 0.18s ease, box-shadow 0.22s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-nav-support:hover {
+      background: var(--tan-deep); transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(53,94,59,0.22);
+    }
+    .btn-nav-support:active { transform: translateY(0); }
+
+    #menu-btn {
+      display: none; flex-direction: column; gap: 5px;
+      padding: 4px; background: none; border: none; cursor: pointer;
+    }
+    #menu-btn span { display: block; width: 22px; height: 1px; background: white; transition: background 0.3s ease; }
+    #navbar.scrolled #menu-btn span { background: var(--ink); }
+
+    @media (max-width: 1023px) {
+      #navbar { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      #menu-btn { display: flex; }
+    }
+    #mobile-menu {
+      display: none; flex-direction: column; gap: 1.25rem;
+      padding: 1.5rem 1.5rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1); margin-top: 0.5rem;
+    }
+    #mobile-menu.open { display: flex; }
+    #navbar.scrolled #mobile-menu { border-top-color: var(--slate-rule); }
+    .mobile-link {
+      font-family: var(--font-body); font-weight: 300; font-size: 0.85rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255,255,255,0.8); text-decoration: none;
+    }
+    #navbar.scrolled .mobile-link { color: var(--slate); }
+
+
+    /* ═══════════════════════════════════════════════
+       HERO — Deep hunter green dark bg, tan accents
+       Growth motif: upward diagonal light band
+       (rising momentum — like a growth chart line)
+    ═══════════════════════════════════════════════ */
+    #hero {
+      min-height: 100svh;
+      background-color: var(--ink);
+      background-image:
+        linear-gradient(rgba(200,169,126,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,169,126,0.035) 1px, transparent 1px);
+      background-size: 80px 80px;
+      position: relative;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    /* Upward growth diagonal — momentum / rising city */
+    #hero .growth-band {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(
+        108deg,
+        transparent 0%, transparent 42%,
+        rgba(53,94,59,0.09) 42%, rgba(53,94,59,0.09) 55%,
+        transparent 55%, transparent 100%
+      );
+    }
+    /* Tan warm glow — prosperity accent, top right */
+    #hero .tan-glow {
+      position: absolute; top: -150px; right: -150px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,169,126,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    #hero::before {
+      content: ''; position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px; border-radius: 50%;
+      border: 1px solid rgba(53,94,59,0.14); pointer-events: none;
+    }
+    #hero::after {
+      content: ''; position: absolute;
+      top: -25px; right: -25px;
+      width: 290px; height: 290px; border-radius: 50%;
+      border: 1px solid rgba(53,94,59,0.09); pointer-events: none;
+    }
+    .hero-corner {
+      position: absolute; bottom: 3rem; left: 3rem;
+      width: 140px; height: 140px;
+      border-left: 1px solid rgba(200,169,126,0.1);
+      border-bottom: 1px solid rgba(200,169,126,0.1);
+      pointer-events: none;
+    }
+    .hero-bottom-rule {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--slate-rule), transparent);
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 1200px; margin: 0 auto;
+      padding: 9rem 3rem 6rem;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 8rem 1.5rem 5rem; gap: 3rem; }
+    }
+
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-body); font-weight: 300; font-size: 0.6rem;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: rgba(200,169,126,0.78); border: 1px solid rgba(200,169,126,0.22);
+      padding: 5px 12px 5px 8px; border-radius: 100px; margin-bottom: 2.5rem;
+    }
+    .live-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--tan); box-shadow: 0 0 8px rgba(200,169,126,0.9);
+      animation: live-pulse 2.8s ease-in-out infinite;
+    }
+    @keyframes live-pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .hero-headline {
+      font-family: var(--font-display); font-weight: 400;
+      font-size: clamp(2.4rem, 4vw, 3.6rem); line-height: 1.1;
+      color: var(--white); letter-spacing: -0.01em; margin-bottom: 1.5rem;
+    }
+    .hero-headline em { font-style: italic; color: var(--tan); }
+
+    .hero-sub {
+      font-family: var(--font-display); font-style: italic; font-weight: 400;
+      font-size: 1.15rem; color: rgba(200,169,126,0.72);
+      margin-bottom: 1.5rem; line-height: 1.5;
+    }
+    .hero-body {
+      font-weight: 300; font-size: 0.9rem; line-height: 1.8;
+      color: rgba(205,218,200,0.72); max-width: 420px; margin-bottom: 2.75rem;
+    }
+
+    #hero-cta-row { display: flex; flex-direction: column; gap: 0.6rem; }
+    .hero-cta-btn {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0.5rem; height: 50px; padding: 0 1.75rem; white-space: nowrap;
+      font-family: var(--font-body); font-weight: 500; font-size: 0.7rem;
+      letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
+    }
+    @media (min-width: 640px) {
+      #hero-cta-row { flex-direction: row; align-items: stretch; }
+      .hero-cta-btn { flex: 1; height: auto; min-height: 50px; }
+    }
+    .btn-primary {
+      background: var(--hunter); color: var(--white); border: 1px solid var(--hunter);
+    }
+    .btn-primary:hover {
+      background: var(--hunter-mid); border-color: var(--hunter-mid);
+      transform: translateY(-2px); box-shadow: 0 8px 28px rgba(53,94,59,0.4);
+    }
+    .btn-secondary {
+      background: transparent; color: var(--tan);
+      border: 1px solid rgba(200,169,126,0.38);
+    }
+    .btn-secondary:hover {
+      background: rgba(200,169,126,0.07); border-color: rgba(200,169,126,0.62);
+      color: var(--tan-light); transform: translateY(-1px);
+    }
+    .btn-outline-white {
+      background: transparent; color: rgba(255,255,255,0.58);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .btn-outline-white:hover { color: #fff; border-color: rgba(255,255,255,0.38); transform: translateY(-1px); }
+    .hero-cta-btn:active { transform: translateY(0) !important; }
+
+    .hero-stats {
+      display: flex; align-items: center; gap: 2.5rem;
+      margin-top: 3rem; padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat-val { font-family: var(--font-display); font-weight: 400; font-size: 1.9rem; color: var(--white); line-height: 1; }
+    .stat-label { font-weight: 300; font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--slate-light); margin-top: 5px; }
+    .stat-pipe { width: 1px; height: 32px; background: rgba(255,255,255,0.12); }
+
+    .hero-photo-frame {
+      background: rgba(53,94,59,0.1); border: 1px solid rgba(200,169,126,0.2);
+      aspect-ratio: 3/4; max-width: 340px; width: 100%; margin-left: auto;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-photo-frame::before, .hero-photo-frame::after {
+      content: ''; position: absolute; width: 20px; height: 20px; pointer-events: none;
+    }
+    .hero-photo-frame::before {
+      top: 12px; left: 12px;
+      border-top: 1px solid rgba(200,169,126,0.4); border-left: 1px solid rgba(200,169,126,0.4);
+    }
+    .hero-photo-frame::after {
+      bottom: 12px; right: 12px;
+      border-bottom: 1px solid rgba(200,169,126,0.4); border-right: 1px solid rgba(200,169,126,0.4);
+    }
+    .photo-name-plate {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem;
+      background: linear-gradient(to top, rgba(22,30,20,0.95), transparent);
+    }
+
+
+    /* ═══════════════════════════════════════════════
+       ACTION BAR
+    ═══════════════════════════════════════════════ */
+    #action-bar { background: var(--white); border-bottom: 1px solid var(--slate-rule); padding: 0; }
+    .action-bar-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 3rem;
+      display: flex; align-items: stretch;
+    }
+    @media (max-width: 768px) {
+      .action-bar-inner { flex-direction: column; padding: 1rem 1.5rem; gap: 0.5rem; }
+    }
+    .action-btn {
+      display: flex; align-items: center; gap: 10px;
+      padding: 1.25rem 2.25rem;
+      font-family: var(--font-body); font-weight: 400; font-size: 0.72rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--slate-dark); text-decoration: none;
+      border-right: 1px solid var(--slate-rule);
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap; cursor: pointer;
+      background: none; border-top: none; border-bottom: none; border-left: none;
+    }
+    .action-btn:first-child { border-left: none; }
+    .action-btn:last-child  { border-right: none; }
+    .action-btn svg { width: 16px; height: 16px; color: var(--hunter); flex-shrink: 0; transition: color 0.2s ease, transform 0.2s ease; }
+    .action-btn:hover { background: var(--hunter-wash); color: var(--ink); }
+    .action-btn:hover svg { color: var(--hunter-mid); transform: scale(1.1); }
+    @media (max-width: 768px) {
+      .action-btn { border-right: none; border-bottom: 1px solid var(--slate-rule); padding: 0.9rem 0.5rem; }
+      .action-btn:last-child { border-bottom: none; }
+    }
+
+
+    /* ═══════════════════════════════════════════════
+       QUICK ACTION CARDS
+    ═══════════════════════════════════════════════ */
+    .ty-ql-section { background: var(--white); border-bottom: 1px solid var(--slate-rule); padding: 5rem 2rem; }
+    .ty-ql-inner   { max-width: 1120px; margin: 0 auto; }
+    .ty-ql-eyebrow {
+      font-family: var(--font-body); font-weight: 300; font-size: 0.62rem;
+      letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--hunter); text-align: center; margin-bottom: 2.5rem;
+    }
+    .ty-ql-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem; justify-items: center; align-items: start;
+    }
+    @media (max-width: 900px) { .ty-ql-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; } }
+    .ty-ql-card {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: flex-start; text-align: center; width: 100%;
+      padding: 2.5rem 2rem; background: var(--white);
+      border: 1px solid var(--slate-rule); text-decoration: none;
+      position: relative; overflow: hidden;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s ease;
+    }
+    .ty-ql-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--tan); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s var(--ease-out);
+    }
+    .ty-ql-card:hover { transform: translateY(-5px); box-shadow: 0 18px 48px rgba(22,30,20,0.1); border-color: rgba(53,94,59,0.28); }
+    .ty-ql-card:hover::before { transform: scaleX(1); }
+    .ty-ql-icon-ring {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--ink) 0%, var(--hunter) 100%);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem; box-shadow: 0 6px 18px rgba(53,94,59,0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .ty-ql-card:hover .ty-ql-icon-ring { transform: scale(1.08); box-shadow: 0 10px 28px rgba(53,94,59,0.42); }
+    .ty-ql-lucide  { width: 22px; height: 22px; color: #fff; stroke-width: 1.75; }
+    .ty-ql-title   { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; color: var(--ink); line-height: 1.2; margin-bottom: 0.4rem; }
+    .ty-ql-sub     { font-family: var(--font-body); font-weight: 300; font-size: 0.78rem; color: var(--slate-light); line-height: 1.5; margin-bottom: 1.5rem; }
+    .ty-ql-cta {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--font-body); font-weight: 500; font-size: 0.65rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--hunter); border-bottom: 1px solid var(--slate-rule);
+      padding-bottom: 2px; transition: color 0.2s ease, border-color 0.2s ease; margin-top: auto;
+    }
+    .ty-ql-card:hover .ty-ql-cta { color: var(--ink); border-color: var(--ink); }
+    .ty-ql-cta-arrow { width: 12px; height: 12px; transition: transform 0.2s ease; }
+    .ty-ql-card:hover .ty-ql-cta-arrow { transform: translateX(3px); }
+
+
+    /* ═══════════════════════════════════════════════
+       UPCOMING EVENTS
+    ═══════════════════════════════════════════════ */
+    .ty-ev-section { background: var(--off-white); padding: 6rem 2rem; }
+    .ty-ev-inner   { max-width: 1120px; margin: 0 auto; }
+    .ty-ev-header  { text-align: center; margin-bottom: 3.5rem; }
+    .ty-ev-grid    { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; justify-items: stretch; }
+    @media (max-width: 960px) { .ty-ev-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px)  { .ty-ev-grid { grid-template-columns: 1fr; } }
+    .ty-ev-card {
+      background: var(--white); border: 1px solid var(--slate-rule);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      overflow: hidden; transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+    }
+    .ty-ev-card:hover { transform: translateY(-4px); box-shadow: 0 16px 44px rgba(22,30,20,0.09); }
+    .ty-ev-date {
+      width: 100%; background: var(--ink); padding: 1.5rem 1.5rem 1.25rem;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1px; position: relative;
+    }
+    /* Tan top accent on date blocks */
+    .ty-ev-date::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--tan);
+    }
+    .ty-ev-month   { font-family: var(--font-body); font-weight: 300; font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--tan); }
+    .ty-ev-day     { font-family: var(--font-display); font-weight: 400; font-size: 3rem; color: var(--white); line-height: 1; }
+    .ty-ev-year    { font-family: var(--font-body); font-weight: 300; font-size: 0.6rem; letter-spacing: 0.2em; color: rgba(200,169,126,0.42); }
+    .ty-ev-divider { width: 32px; height: 1px; background: var(--tan); margin: 1.25rem auto 0; flex-shrink: 0; }
+    .ty-ev-body    { padding: 1.25rem 1.5rem 0.75rem; flex: 1; display: flex; flex-direction: column; align-items: center; }
+    .ty-ev-tag     { font-family: var(--font-body); font-weight: 500; font-size: 0.58rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--hunter); margin-bottom: 0.6rem; }
+    .ty-ev-title   { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; color: var(--ink); line-height: 1.3; margin-bottom: 0.6rem; }
+    .ty-ev-location { font-family: var(--font-body); font-weight: 300; font-size: 0.75rem; color: var(--slate-light); line-height: 1.5; }
+    .ty-ev-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      margin: 1rem 1.5rem 1.5rem; padding: 0.6rem 1.4rem;
+      font-family: var(--font-body); font-weight: 500; font-size: 0.65rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink); background: transparent; border: 1px solid var(--slate-rule);
+      text-decoration: none; align-self: center;
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.18s ease;
+    }
+    .ty-ev-btn:hover { background: var(--hunter-wash); border-color: var(--hunter); color: var(--hunter); transform: translateY(-1px); }
+
+
+    /* ═══════════════════════════════════════════════
+       STRATEGIC VISION / PLAN CARDS
+    ═══════════════════════════════════════════════ */
+    #plan { background: var(--off-white); padding: var(--section-pad) 3rem; }
+    @media (max-width: 768px) { #plan { padding: 5rem 1.5rem; } }
+    .section-eyebrow { font-weight: 300; font-size: 0.62rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--hunter); margin-bottom: 1rem; }
+    .section-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 3.5vw, 3rem); color: var(--slate-dark); line-height: 1.15; margin-bottom: 1.25rem; }
+    .section-title em { font-style: italic; color: var(--ink); }
+    .section-intro { font-weight: 300; font-size: 0.88rem; line-height: 1.85; color: var(--slate-light); max-width: 520px; margin: 0 auto; }
+    .section-rule { display: block; width: 32px; height: 1px; background: var(--tan); margin: 1.25rem auto 0; }
+    .plan-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; margin-top: 4rem;
+      border: 1px solid var(--slate-rule); background: var(--slate-rule);
+    }
+    @media (max-width: 900px) { .plan-grid { grid-template-columns: 1fr; } }
+    .plan-card { background: var(--white); padding: 2.5rem 2rem; position: relative; overflow: hidden; transition: background 0.25s ease; }
+    .plan-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--tan); transform: scaleX(0);
+      transform-origin: left; transition: transform 0.35s var(--ease-out);
+    }
+    .plan-card:hover { background: var(--hunter-wash); }
+    .plan-card:hover::before { transform: scaleX(1); }
+    .card-pillar { font-weight: 300; font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--hunter); margin-bottom: 1.5rem; }
+    .card-icon {
+      width: 42px; height: 42px; border: 1px solid var(--slate-rule); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;
+      background: var(--hunter-pale); transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .plan-card:hover .card-icon { border-color: var(--tan); background: var(--tan-pale); }
+    .card-icon svg { width: 18px; height: 18px; color: var(--hunter); }
+    .plan-card:hover .card-icon svg { color: var(--hunter-mid); }
+    .card-title { font-family: var(--font-display); font-weight: 500; font-size: 1.35rem; color: var(--ink); margin-bottom: 0.75rem; line-height: 1.2; }
+    .card-body  { font-weight: 300; font-size: 0.83rem; line-height: 1.85; color: var(--slate); }
+
+
+    /* ═══════════════════════════════════════════════
+       ABOUT — Deep hunter ink bg, tan accents
+    ═══════════════════════════════════════════════ */
+    #about { background: var(--ink); padding: var(--section-pad) 3rem; position: relative; overflow: hidden; }
+    @media (max-width: 768px) { #about { padding: 5rem 1.5rem; } }
+    #about::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(200,169,126,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,169,126,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    #about .hunter-accent {
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(53,94,59,0.14) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .about-inner {
+      position: relative; z-index: 2; max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 380px 1fr; gap: 6rem; align-items: start;
+    }
+    @media (max-width: 960px) { .about-inner { grid-template-columns: 1fr; gap: 3rem; } }
+    .about-photo-frame {
+      border: 1px solid rgba(200,169,126,0.18); aspect-ratio: 3/4;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; background: rgba(53,94,59,0.08);
+    }
+    .about-name-card { border: 1px solid rgba(255,255,255,0.08); padding: 1.25rem 1.5rem; margin-top: 1.25rem; }
+    .about-eyebrow   { font-weight: 300; font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(200,169,126,0.6); margin-bottom: 1.5rem; }
+    .about-title     { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 3vw, 2.75rem); color: var(--white); line-height: 1.15; margin-bottom: 2.25rem; }
+    .about-title em  { font-style: italic; color: var(--tan); }
+    .about-body      { font-weight: 300; font-size: 0.875rem; line-height: 1.95; color: rgba(205,218,200,0.75); }
+    .about-body p + p { margin-top: 1.25rem; }
+    .about-tags      { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+    .about-tag       { font-weight: 300; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(200,169,126,0.65); border: 1px solid rgba(200,169,126,0.2); padding: 4px 12px; }
+    .about-actions   { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
+    .btn-light {
+      font-family: var(--font-body); font-weight: 500; font-size: 0.68rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      background: var(--hunter); color: var(--white); border: 1px solid var(--hunter);
+      padding: 0.75rem 1.5rem; text-decoration: none;
+      transition: background 0.22s ease, transform 0.18s ease, box-shadow 0.22s ease;
+    }
+    .btn-light:hover { background: var(--hunter-mid); border-color: var(--hunter-mid); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(53,94,59,0.38); }
+    .btn-tan-outline {
+      font-family: var(--font-body); font-weight: 400; font-size: 0.68rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      background: transparent; color: rgba(200,169,126,0.72); border: 1px solid rgba(200,169,126,0.3);
+      padding: 0.75rem 1.5rem; text-decoration: none;
+      transition: color 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
+    }
+    .btn-tan-outline:hover { color: var(--tan); border-color: rgba(200,169,126,0.62); transform: translateY(-1px); }
+
+
+    /* ═══════════════════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════════════════ */
+    #contact { background: var(--white); padding: var(--section-pad) 3rem; }
+    @media (max-width: 768px) { #contact { padding: 5rem 1.5rem; } }
+    .contact-inner { max-width: 640px; margin: 0 auto; }
+    .form-card { border: 1px solid var(--slate-rule); padding: 3rem; background: var(--white); margin-top: 3rem; }
+    @media (max-width: 640px) { .form-card { padding: 2rem 1.25rem; } }
+    label { display: block; font-weight: 400; font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--slate-dark); margin-bottom: 0.5rem; }
+    .form-input {
+      width: 100%; background: var(--off-white); border: 1px solid var(--slate-rule);
+      color: var(--ink); font-family: var(--font-body); font-weight: 300; font-size: 0.875rem;
+      padding: 0.8rem 1rem; outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      appearance: none; border-radius: 0;
+    }
+    .form-input:focus { border-color: var(--hunter); background: var(--white); box-shadow: 0 0 0 3px rgba(53,94,59,0.1); }
+    .form-input::placeholder { color: var(--slate-light); font-weight: 300; }
+    .btn-form-submit {
+      width: 100%; padding: 1rem; background: var(--ink); color: var(--white);
+      font-family: var(--font-body); font-weight: 500; font-size: 0.7rem;
+      letter-spacing: 0.22em; text-transform: uppercase; border: none; cursor: pointer;
+      transition: background 0.22s ease, transform 0.18s ease; border-radius: 0;
+    }
+    .btn-form-submit:hover { background: var(--hunter); transform: translateY(-1px); }
+    .btn-form-submit:active { transform: translateY(0); }
+
+
+    /* ═══════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════ */
+    footer { background: var(--off-white); border-top: 1px solid var(--slate-rule); padding: 3rem; }
+    @media (max-width: 768px) { footer { padding: 2.5rem 1.5rem; } }
+    .footer-inner  { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem; }
+    .footer-top    { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--slate-rule); }
+    .footer-name   { font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; color: var(--ink); }
+    .footer-sub    { font-weight: 300; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--slate-light); margin-top: 3px; }
+    .footer-links  { display: flex; align-items: center; gap: 2rem; list-style: none; flex-wrap: wrap; }
+    .footer-link   { font-weight: 300; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--slate-light); text-decoration: none; transition: color 0.2s ease; }
+    .footer-link:hover { color: var(--slate-dark); }
+    .footer-support { font-weight: 500; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--hunter); text-decoration: none; transition: color 0.2s ease; }
+    .footer-support:hover { color: var(--ink); }
+    .footer-legal  { font-weight: 300; font-size: 0.7rem; color: var(--slate-light); line-height: 1.7; text-align: center; }
+
+
+    /* ═══════════════════════════════════════════════
+       FADE UP
+    ═══════════════════════════════════════════════ */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ═══════════════════════════════════════════════
+       SCROLLBAR
+    ═══════════════════════════════════════════════ */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--white); }
+    ::-webkit-scrollbar-thumb { background: var(--slate-rule); border-radius: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════════ -->
+  <nav id="navbar">
+    <a href="#" style="text-decoration:none;">
+      <div class="nav-logo-name">City of Byron</div>
+      <div class="nav-logo-sub">Mayor Michael Chidester · Official Digital Office</div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#plan"    class="nav-link">Vision</a></li>
+      <li><a href="#about"   class="nav-link">About</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+      <li><a href="#contact" class="nav-link">Get Involved</a></li>
+      <li>
+        <a href="#contact" class="btn-nav-support">
+          <svg xmlns="http://www.w3.org/2000/svg" style="width:13px;height:13px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+          Contact Mayor Chidester
+        </a>
+      </li>
+    </ul>
+
+    <button id="menu-btn" aria-label="Open menu">
+      <span></span><span></span><span style="width:14px;"></span>
+    </button>
+
+    <div id="mobile-menu">
+      <a href="#plan"    class="mobile-link" onclick="closeMobileMenu()">Vision</a>
+      <a href="#about"   class="mobile-link" onclick="closeMobileMenu()">About</a>
+      <a href="#contact" class="mobile-link" onclick="closeMobileMenu()">Contact</a>
+      <a href="#contact" class="mobile-link" onclick="closeMobileMenu()">Get Involved</a>
+      <a href="#contact" class="btn-nav-support" style="align-self:flex-start;" onclick="closeMobileMenu()">✉ Contact Mayor Chidester</a>
+    </div>
+  </nav>
+
+
+  <!-- ════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="growth-band"></div>
+    <div class="tan-glow"></div>
+    <div class="hero-corner"></div>
+    <div class="hero-bottom-rule"></div>
+
+    <div class="hero-inner">
+
+      <!-- Left: Text -->
+      <div>
+        <div class="live-badge fade-up" style="transition-delay:0.05s">
+          <span class="live-dot"></span>
+          Small Town Value, Big City Convenience · Official Digital Office
+        </div>
+
+        <h1 class="hero-headline fade-up" style="transition-delay:0.12s">
+          Byron Is Growing.<br/>
+          City Hall Needs<br/>
+          To <em>Keep Pace.</em>
+        </h1>
+
+        <p class="hero-sub fade-up" style="transition-delay:0.2s">
+          Byron, Georgia — Where Growth Demands<br/>Government That Moves Just As Fast.
+        </p>
+
+        <p class="hero-body fade-up" style="transition-delay:0.26s">
+          Byron is one of the fastest-growing cities in Middle Georgia — and Mayor Michael Chidester is making sure City Hall grows with it. A modern, compliant digital office is not optional for a city of Byron's trajectory. It is the infrastructure that protects the city, serves its residents, and tells every business looking to invest: Byron is ready.
+        </p>
+
+        <div class="fade-up" style="transition-delay:0.33s">
+          <div id="hero-cta-row">
+            <a href="#plan"    class="hero-cta-btn btn-primary">See the Vision</a>
+            <a href="#contact" class="hero-cta-btn btn-secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" style="width:14px;height:14px;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+              Contact Mayor Chidester
+            </a>
+            <a href="#about" class="hero-cta-btn btn-outline-white">Meet the Mayor</a>
+          </div>
+        </div>
+
+        <div class="hero-stats fade-up" style="transition-delay:0.42s">
+          <div>
+            <div class="stat-val">I-75</div>
+            <div class="stat-label">Corridor</div>
+          </div>
+          <div class="stat-pipe"></div>
+          <div>
+            <div class="stat-val">↑</div>
+            <div class="stat-label">Fastest Growing</div>
+          </div>
+          <div class="stat-pipe"></div>
+          <div>
+            <div class="stat-val">24/7</div>
+            <div class="stat-label">City Access</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Photo -->
+      <div class="fade-up" style="transition-delay:0.18s">
+        <div class="hero-photo-frame">
+          <!-- ── REPLACE with:
+               <img src="images/mayor-michael-chidester.jpg" alt="Mayor Michael Chidester"
+                    style="width:100%;height:100%;object-fit:cover;object-position:top;" />
+          ── -->
+          <div style="opacity:0.28; display:flex; flex-direction:column; align-items:center; gap:0.75rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width:56px;height:56px;color:var(--tan);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="0.75">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+            <span style="font-size:0.6rem;letter-spacing:0.25em;color:var(--tan);text-transform:uppercase;">Official Photo</span>
+          </div>
+          <div class="photo-name-plate">
+            <div style="font-family:var(--font-display);font-size:1rem;color:white;font-weight:400;">Michael Chidester</div>
+            <div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(200,169,126,0.62);margin-top:3px;">Mayor · Byron, Georgia</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       ACTION BAR
+  ════════════════════════════════════════════ -->
+  <div id="action-bar">
+    <div class="action-bar-inner">
+
+      <button class="action-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+        </svg>
+        Contact Mayor Chidester
+      </button>
+
+      <a href="#" class="action-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z" />
+        </svg>
+        Business Licensing
+      </a>
+
+      <a href="#" class="action-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
+        </svg>
+        Pay Utilities Online
+      </a>
+
+      <a href="#" class="action-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+        </svg>
+        Public Records &amp; Transparency
+      </a>
+
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════
+       QUICK ACTION CARDS
+  ════════════════════════════════════════════ -->
+  <section id="quick-links" class="ty-ql-section">
+    <div class="ty-ql-inner">
+
+      <p class="ty-ql-eyebrow fade-up">Byron City Services</p>
+
+      <div class="ty-ql-grid">
+
+        <!-- Card 1: Business Services -->
+        <a href="#" target="_blank" rel="noopener" class="ty-ql-card fade-up" style="transition-delay:0.06s">
+          <div class="ty-ql-icon-ring">
+            <i data-lucide="briefcase" class="ty-ql-lucide"></i>
+          </div>
+          <span class="ty-ql-title">Business Services</span>
+          <span class="ty-ql-sub">Licensing, permits &amp; new business registration</span>
+          <span class="ty-ql-cta">
+            Get Started
+            <i data-lucide="arrow-right" class="ty-ql-cta-arrow"></i>
+          </span>
+        </a>
+
+        <!-- Card 2: Pay Utilities -->
+        <a href="#" target="_blank" rel="noopener" class="ty-ql-card fade-up" style="transition-delay:0.13s">
+          <div class="ty-ql-icon-ring">
+            <i data-lucide="credit-card" class="ty-ql-lucide"></i>
+          </div>
+          <span class="ty-ql-title">Pay Utilities</span>
+          <span class="ty-ql-sub">Water, sewer &amp; sanitation — online 24/7</span>
+          <span class="ty-ql-cta">
+            Access Portal
+            <i data-lucide="arrow-right" class="ty-ql-cta-arrow"></i>
+          </span>
+        </a>
+
+        <!-- Card 3: Contact Mayor -->
+        <a href="#contact" class="ty-ql-card fade-up" style="transition-delay:0.20s">
+          <div class="ty-ql-icon-ring">
+            <i data-lucide="mail" class="ty-ql-lucide"></i>
+          </div>
+          <span class="ty-ql-title">Contact Mayor Chidester</span>
+          <span class="ty-ql-sub">Send a direct, secure message to City Hall</span>
+          <span class="ty-ql-cta">
+            Get in Touch
+            <i data-lucide="arrow-right" class="ty-ql-cta-arrow"></i>
+          </span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       UPCOMING EVENTS
+  ════════════════════════════════════════════ -->
+  <section id="events" class="ty-ev-section">
+    <div class="ty-ev-inner">
+
+      <div class="ty-ev-header fade-up">
+        <p class="section-eyebrow" style="text-align:center;">What's Happening</p>
+        <h2 class="section-title" style="text-align:center; margin-bottom:0;">
+          Upcoming in <em>Byron</em>
+        </h2>
+        <span class="section-rule" style="margin:1.25rem auto 0;"></span>
+      </div>
+
+      <div class="ty-ev-grid">
+
+        <!-- Event 1 -->
+        <div class="ty-ev-card fade-up" style="transition-delay:0.08s">
+          <div class="ty-ev-date">
+            <span class="ty-ev-month">Jul</span>
+            <span class="ty-ev-day">10</span>
+            <span class="ty-ev-year">2025</span>
+          </div>
+          <div class="ty-ev-divider"></div>
+          <div class="ty-ev-body">
+            <p class="ty-ev-tag">City Council</p>
+            <h3 class="ty-ev-title">Byron City Council Regular Meeting</h3>
+            <p class="ty-ev-location">
+              <i data-lucide="map-pin" style="width:12px;height:12px;display:inline;vertical-align:middle;margin-right:4px;"></i>
+              Byron City Hall · 6:00 PM
+            </p>
+          </div>
+          <a href="#" class="ty-ev-btn">
+            Learn More
+            <i data-lucide="chevron-right" style="width:13px;height:13px;"></i>
+          </a>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="ty-ev-card fade-up" style="transition-delay:0.16s">
+          <div class="ty-ev-date">
+            <span class="ty-ev-month">Jul</span>
+            <span class="ty-ev-day">22</span>
+            <span class="ty-ev-year">2025</span>
+          </div>
+          <div class="ty-ev-divider"></div>
+          <div class="ty-ev-body">
+            <p class="ty-ev-tag">Business &amp; Growth</p>
+            <h3 class="ty-ev-title">Byron Business Development &amp; Relocation Forum</h3>
+            <p class="ty-ev-location">
+              <i data-lucide="map-pin" style="width:12px;height:12px;display:inline;vertical-align:middle;margin-right:4px;"></i>
+              Byron Community Center · 9:00 AM
+            </p>
+          </div>
+          <a href="#" class="ty-ev-btn">
+            Learn More
+            <i data-lucide="chevron-right" style="width:13px;height:13px;"></i>
+          </a>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="ty-ev-card fade-up" style="transition-delay:0.24s">
+          <div class="ty-ev-date">
+            <span class="ty-ev-month">Aug</span>
+            <span class="ty-ev-day">07</span>
+            <span class="ty-ev-year">2025</span>
+          </div>
+          <div class="ty-ev-divider"></div>
+          <div class="ty-ev-body">
+            <p class="ty-ev-tag">Planning &amp; Zoning</p>
+            <h3 class="ty-ev-title">Byron Planning Commission — Growth Management Session</h3>
+            <p class="ty-ev-location">
+              <i data-lucide="map-pin" style="width:12px;height:12px;display:inline;vertical-align:middle;margin-right:4px;"></i>
+              City Hall Council Chambers · 7:00 PM
+            </p>
+          </div>
+          <a href="#" class="ty-ev-btn">
+            Learn More
+            <i data-lucide="chevron-right" style="width:13px;height:13px;"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       STRATEGIC VISION — 3 pillars
+  ════════════════════════════════════════════ -->
+  <section id="plan">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="text-center fade-up" style="max-width:600px;margin:0 auto 0;">
+        <p class="section-eyebrow">A Clear Agenda for Byron</p>
+        <h2 class="section-title">The <em>Strategic Vision</em></h2>
+        <span class="section-rule"></span>
+        <p class="section-intro" style="margin-top:1.25rem;">
+          Three focused pillars — designed for a city growing faster than almost any other in Middle Georgia, where keeping government infrastructure in step with community growth is not aspirational, it is urgent.
+        </p>
+      </div>
+
+      <div class="plan-grid fade-up" style="transition-delay:0.1s">
+
+        <!-- Pillar 1: Pro-Business Government -->
+        <div class="plan-card">
+          <p class="card-pillar">Pillar One</p>
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z" />
+            </svg>
+          </div>
+          <h3 class="card-title">Pro-Business Government</h3>
+          <p class="card-body">
+            Byron's location on I-75 between Macon and Warner Robins, combined with its reputation as one of Peach County's most business-welcoming municipalities, is a competitive advantage that Mayor Chidester intends to protect and expand. Fast permitting, clear zoning, streamlined licensing, and a digital front door that gives businesses the same speed and professionalism they'd find in a major metro — that's the standard Byron is setting.
+          </p>
+        </div>
+
+        <!-- Pillar 2: Growth Requires Compliance — The Liability Case -->
+        <div class="plan-card">
+          <p class="card-pillar">Pillar Two</p>
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <h3 class="card-title">Growth Requires Compliance</h3>
+          <p class="card-body">
+            A growing city is a visible city — and a visible city with an outdated, non-ADA-compliant digital presence carries real legal and financial exposure. Federal ADA Title II rules require municipalities to meet digital accessibility standards by 2026. Cities that fail to comply face civil complaints, Department of Justice investigations, and costly remediation orders. Mayor Chidester is getting Byron into compliance now — protecting the city's budget, its reputation, and its trajectory — before the clock runs out.
+          </p>
+        </div>
+
+        <!-- Pillar 3: Infrastructure That Scales -->
+        <div class="plan-card">
+          <p class="card-pillar">Pillar Three</p>
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+            </svg>
+          </div>
+          <h3 class="card-title">Infrastructure That Scales</h3>
+          <p class="card-body">
+            Byron's growth is accelerating — new subdivisions, new commercial development, new residents arriving every year. The city's digital infrastructure needs to scale with that growth, not lag behind it. A government portal that can't handle 2,000 users shouldn't be serving a city of 5,000 heading toward 10,000. Mayor Chidester is building the digital foundation that Byron will need not just for today, but for the next decade of growth along one of Georgia's most active I-75 corridors.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       ABOUT
+  ════════════════════════════════════════════ -->
+  <section id="about">
+    <div class="hunter-accent"></div>
+    <div class="about-inner">
+
+      <!-- Left: Photo + name card -->
+      <div class="fade-up">
+        <div class="about-photo-frame">
+          <!-- ── REPLACE with:
+               <img src="images/mayor-michael-chidester-about.jpg" alt="Mayor Michael Chidester"
+                    style="width:100%;height:100%;object-fit:cover;object-position:top;" />
+          ── -->
+          <div style="opacity:0.28; display:flex; flex-direction:column; align-items:center; gap:0.75rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width:56px;height:56px;color:var(--tan);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="0.75">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+            <span style="font-size:0.6rem;letter-spacing:0.25em;color:var(--tan);text-transform:uppercase;">Official Photo</span>
+          </div>
+          <div style="position:absolute;bottom:0;left:0;right:0;height:6rem;background:linear-gradient(to top, rgba(22,30,20,0.9), transparent);"></div>
+        </div>
+
+        <div class="about-name-card">
+          <div style="width:28px;height:1px;background:var(--tan);margin-bottom:0.85rem;"></div>
+          <div style="font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(200,169,126,0.5);margin-bottom:0.35rem;">Mayor · Byron, Georgia</div>
+          <div style="font-family:var(--font-display);font-size:1.2rem;color:white;font-weight:400;">Michael Chidester</div>
+        </div>
+      </div>
+
+      <!-- Right: Bio — anchored in growth, compliance, and pro-business -->
+      <div class="fade-up" style="transition-delay:0.15s">
+        <p class="about-eyebrow">About Mayor Chidester</p>
+        <h2 class="about-title">
+          Building Byron<br/>
+          <em>For What's Coming Next.</em>
+        </h2>
+
+        <div class="about-body">
+          <p>Mayor Michael Chidester leads the City of Byron, Georgia with a clear understanding of what this moment demands. Byron is growing — faster than most cities its size in Middle Georgia, fueled by its strategic location on I-75, its pro-business reputation, and a quality of life that keeps attracting families and enterprises looking for something increasingly rare: small-town value with genuine big-city convenience.</p>
+          <p>With a background in [insert field — e.g., business, public administration, community leadership], Mayor Chidester knows that growth is an opportunity that comes with responsibilities. A city on the rise cannot afford to have its government infrastructure trail behind its community. That gap — between where Byron is headed and where its digital services currently stand — is exactly what Mayor Chidester is closing.</p>
+          <p>His most urgent priority is straightforward: Byron's digital presence must be brought into full compliance with federal ADA Title II standards before the 2026 deadline. This is not an optional upgrade. An outdated, non-compliant website exposes the city to civil complaints and Department of Justice oversight — legal liability that no growing city can afford to carry. Mayor Chidester is acting now, not reacting later.</p>
+          <p>But this digital office is more than a compliance checkbox. It is the professional front door that tells every business evaluating a Byron location, every new resident moving into one of its growing neighborhoods, and every longtime family that has called this city home for decades: Byron has a government that takes its responsibilities seriously and is building for the future with the same urgency and ambition as the community it serves.</p>
+        </div>
+
+        <div class="about-tags">
+          <span class="about-tag">Byron Leader</span>
+          <span class="about-tag">Pro-Business</span>
+          <span class="about-tag">I-75 Growth Corridor</span>
+          <span class="about-tag">Peach County, GA</span>
+        </div>
+
+        <div class="about-actions">
+          <a href="#contact" class="btn-light">Get Involved</a>
+          <a href="#" class="btn-tan-outline">★ Support the Vision</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       CONTACT
+  ════════════════════════════════════════════ -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="text-center fade-up">
+        <p class="section-eyebrow">We Are Listening</p>
+        <h2 class="section-title" style="margin-bottom:0;">Get in <em>Touch</em></h2>
+        <span class="section-rule" style="margin-top:1.25rem;"></span>
+        <p class="section-intro" style="margin-top:1.25rem;">
+          Whether you're a business owner looking to grow in Byron, a new resident finding your way, or a longtime community member with an idea — Mayor Chidester's office is ready to hear from you.
+        </p>
+      </div>
+
+      <form
+        action="https://api.staticforms.dev/submit"
+        method="POST"
+        class="form-card fade-up"
+        style="transition-delay:0.1s"
+        id="contact-form"
+      >
+        <input type="hidden" name="apiKey" value="sf_135631e4fa88dff3c6a2eb58" />
+        <!-- ── EDIT: Replace with your Vercel deployment URL ── -->
+        <input type="hidden" name="redirectTo" value="https://YOUR-VERCEL-URL.vercel.app" />
+        <input type="hidden" name="subject" value="New Contact from Mayor Chidester Official Site — Byron, GA" />
+        <input type="text" name="honeypot" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem;">
+          <div>
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="Jane Doe" class="form-input" />
+          </div>
+          <div>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="jane@email.com" class="form-input" />
+          </div>
+        </div>
+
+        <div style="margin-bottom:1.25rem;">
+          <label for="phone">Phone <span style="text-transform:none;letter-spacing:0;font-weight:300;font-size:0.75rem;color:var(--slate-light);">(optional)</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="(478) 555-0100" class="form-input" />
+        </div>
+
+        <div style="margin-bottom:1.25rem;">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" required placeholder="e.g., Business inquiry, city service question, or growth feedback" class="form-input" />
+        </div>
+
+        <div style="margin-bottom:2rem;">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" required rows="5"
+                    placeholder="Share your thoughts, questions, or ideas for Byron..."
+                    class="form-input" style="resize:none;"></textarea>
+        </div>
+
+        <button type="submit" class="btn-form-submit">Send Message to Mayor's Office</button>
+
+        <p style="font-size:0.68rem;font-weight:300;color:var(--slate-light);text-align:center;margin-top:1rem;">
+          Your information is kept confidential and used solely to respond to your inquiry.
+        </p>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-name">Mayor Michael Chidester · City of Byron</div>
+          <div class="footer-sub">Official Digital Office · Byron, Georgia · Peach County · Small Town Value, Big City Convenience</div>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#plan"    class="footer-link">Vision</a></li>
+          <li><a href="#events"  class="footer-link">Events</a></li>
+          <li><a href="#about"   class="footer-link">About</a></li>
+          <li><a href="#contact" class="footer-link">Contact</a></li>
+          <li><a href="#contact" class="footer-support">✉ Contact Mayor Chidester</a></li>
+        </ul>
+      </div>
+      <div class="footer-legal">
+        Paid for by the Michael Chidester Campaign &nbsp;·&nbsp; [Campaign Treasurer Name], Treasurer<br/>
+        [Campaign Mailing Address] &nbsp;·&nbsp; Byron, Georgia &nbsp;·&nbsp; [Zip Code]<br/>
+        <span style="opacity:0.5;">© 2025 Michael Chidester Campaign. All rights reserved. · Small Town Value, Big City Convenience.</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ════════════════════════════════════════════
+       JAVASCRIPT
+  ════════════════════════════════════════════ -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <script>
+    // Nav scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    // Mobile menu
+    const menuBtn    = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    function closeMobileMenu() { mobileMenu.classList.remove('open'); }
+
+    // Fade-up observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Immediately reveal hero
+    window.addEventListener('load', () => {
+      document.querySelectorAll('#hero .fade-up').forEach(el => el.classList.add('visible'));
+      lucide.createIcons();
+    });
+
+    lucide.createIcons();
+  </script>
+
+</body>
+</html>
